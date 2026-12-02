@@ -1,6 +1,6 @@
 {
   "name": "@rc-component/switch",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Switch UI component for React",
   "keywords": [
     "react",
