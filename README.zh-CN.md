@@ -34,8 +34,12 @@ npm install @rc-component/switch
 import Switch from '@rc-component/switch';
 import '@rc-component/switch/assets/index.css';
 
-export default () => <Switch checkedChildren="On" unCheckedChildren="Off" />;
+export default () => (
+  <Switch aria-label="电子邮件通知" checkedChildren="On" unCheckedChildren="Off" />
+);
 ```
+
+给开关提供一个不随状态变化的无障碍名称。`checkedChildren` 和 `unCheckedChildren` 表示状态，而不是开关的用途。如果已有可见标签，可以用 `aria-labelledby` 引用它。
 
 在线预览：https://switch.react-component.vercel.app/
 
