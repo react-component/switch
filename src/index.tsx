@@ -71,9 +71,9 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     }
 
     function onInternalKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
-      if (e.which === KeyCode.LEFT) {
+      if (e.key === 'ArrowLeft' || e.which === KeyCode.LEFT) {
         triggerChange(false, e);
-      } else if (e.which === KeyCode.RIGHT) {
+      } else if (e.key === 'ArrowRight' || e.which === KeyCode.RIGHT) {
         triggerChange(true, e);
       }
       onKeyDown?.(e);
