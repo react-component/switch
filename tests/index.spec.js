@@ -38,6 +38,16 @@ describe('rc-switch', () => {
     expect(switchNode.getAttribute('aria-checked')).toBe('false');
   });
 
+  it('handles arrow keys when the event only provides key', () => {
+    const { getByRole } = createSwitch();
+    const control = getByRole('switch');
+
+    fireEvent.keyDown(control, { key: 'ArrowRight' });
+    expect(control).toHaveAttribute('aria-checked', 'true');
+    fireEvent.keyDown(control, { key: 'ArrowLeft' });
+    expect(control).toHaveAttribute('aria-checked', 'false');
+  });
+
   it.each([false, true])('does not emit a change for an arrow that retains %s', (checked) => {
     const onChange = jest.fn();
     const onKeyDown = jest.fn();
