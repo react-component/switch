@@ -35,8 +35,12 @@ npm install @rc-component/switch
 import Switch from '@rc-component/switch';
 import '@rc-component/switch/assets/index.css';
 
-export default () => <Switch checkedChildren="On" unCheckedChildren="Off" />;
+export default () => (
+  <Switch aria-label="Email notifications" checkedChildren="On" unCheckedChildren="Off" />
+);
 ```
+
+Give the switch a stable accessible name. The `checkedChildren` and `unCheckedChildren` describe its state, not what it controls. If there is already a visible label, reference it with `aria-labelledby`.
 
 Online preview: https://switch.react-component.vercel.app/
 
