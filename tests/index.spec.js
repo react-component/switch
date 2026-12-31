@@ -5,7 +5,7 @@ import Switch from '..';
 
 describe('rc-switch', () => {
   function keyDownWithWhich(target, which) {
-    fireEvent.keyDown(target, { keyCode: which });
+    return fireEvent.keyDown(target, { keyCode: which });
   }
 
   function createSwitch(props = {}) {
@@ -32,9 +32,9 @@ describe('rc-switch', () => {
     const switchNode = getByRole('switch');
 
     expect(switchNode.getAttribute('aria-checked')).toBe('false');
-    keyDownWithWhich(switchNode, KeyCode.RIGHT);
+    expect(keyDownWithWhich(switchNode, KeyCode.RIGHT)).toBe(false);
     expect(switchNode.getAttribute('aria-checked')).toBe('true');
-    keyDownWithWhich(switchNode, KeyCode.LEFT);
+    expect(keyDownWithWhich(switchNode, KeyCode.LEFT)).toBe(false);
     expect(switchNode.getAttribute('aria-checked')).toBe('false');
   });
 
@@ -42,10 +42,18 @@ describe('rc-switch', () => {
     const { getByRole } = createSwitch();
     const control = getByRole('switch');
 
-    fireEvent.keyDown(control, { key: 'ArrowRight' });
+    expect(fireEvent.keyDown(control, { key: 'ArrowRight' })).toBe(false);
     expect(control).toHaveAttribute('aria-checked', 'true');
-    fireEvent.keyDown(control, { key: 'ArrowLeft' });
+    expect(fireEvent.keyDown(control, { key: 'ArrowLeft' })).toBe(false);
     expect(control).toHaveAttribute('aria-checked', 'false');
+  });
+
+  it('preserves the default action for unhandled keys', () => {
+    const onKeyDown = jest.fn();
+    const { getByRole } = createSwitch({ onKeyDown });
+
+    expect(fireEvent.keyDown(getByRole('switch'), { key: 'ArrowDown' })).toBe(true);
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
   });
 
   it.each([false, true])('does not emit a change for an arrow that retains %s', (checked) => {
@@ -55,7 +63,7 @@ describe('rc-switch', () => {
     const { getByRole } = createSwitch({ defaultChecked: checked, onChange, onKeyDown, onClick });
     const switchNode = getByRole('switch');
 
-    keyDownWithWhich(switchNode, checked ? KeyCode.RIGHT : KeyCode.LEFT);
+    expect(keyDownWithWhich(switchNode, checked ? KeyCode.RIGHT : KeyCode.LEFT)).toBe(false);
     expect(onChange).not.toHaveBeenCalled();
     expect(onKeyDown).toHaveBeenCalledTimes(1);
     expect(switchNode).toHaveAttribute('aria-checked', String(checked));
